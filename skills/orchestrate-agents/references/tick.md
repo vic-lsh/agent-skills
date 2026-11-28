@@ -33,7 +33,7 @@ Each item states the check and its threshold.
 - Estimates: diff each agent's actual against its logged first-commit and handoff estimate; rescale remaining estimates by your measured bias. Every estimate shows its work-hours sum; wall time above 2x is flagged.
 - Agents: behind without activity, one short steering message; still silent about 10 minutes later, restart on the same model. Behind because scope grew, re-scope or split.
 - Plan size: open items must not grow faster than closes; a split lands only with a child closed.
-- Integration model: keep a small script that computes, from measured check times, the dependency graph, change arrival rates and available cores, the minimum and expected time from an author's edit to the main branch. Compare it with measured each tick and classify the gap: the model is wrong (fix it), performance isolation or noise (fix placement), or policy waste (fix the rule). Model the queueing too: compare scheduling disciplines (first come first served, shortest predicted job first, critical-path priority, separate pools for long and short jobs, cache affinity, preemption) by replaying recent jobs, and run the best one. Size capacity and choose disciplines from the model, not from guesses.
+- Integration speed: track edit-to-main time and commits written versus reaching main; when integration is slow, apply the project's integration practice (skill `trunk-based-dev` for trunk-based work).
 - Last tick's change: did its predicted number move? If worse, withdraw it now.
 
 ## 3. Act
