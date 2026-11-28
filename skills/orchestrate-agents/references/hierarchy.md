@@ -38,6 +38,8 @@ Form: the question, the options, the lead's recommendation, a deadline. The top 
 
 ## Delivery
 
+- Mid-turn delivery shows the receiver an interruption marker first; every brief states that such a marker is never a stop order, that only an explicit STOP from the top pauses work, and that agents never ask the user whether to resume.
+
 - Deliver orders to a running agent as a mid-turn update, not a queued message; keep agent turns short (one deliverable, then report), or orders wait for hours behind a long turn.
 
 - Announce a rule or tool as live only after a control has exercised it on the real system; until then say "coming, ETA". Track ordered and live as separate states.
