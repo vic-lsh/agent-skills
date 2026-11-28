@@ -34,6 +34,8 @@ Form: the question, the options, the lead's recommendation, a deadline. The top 
 
 ## Delivery
 
+- A user order that changes how everyone works reaches every lead (every agent, if mechanical) as an interruption in the same turn, with no gates added on the way. The top names its observable effect, checks it within 10 minutes, and re-acts at once if it is absent.
+
 - A global mechanical change every agent must adopt the same way (tooling, a base branch, a conflict rule) goes straight to every live agent as an interruption, from one script, with leads copied. Everything else goes through leads.
 
 - Confirm every message by reading the receiving thread.
