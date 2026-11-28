@@ -23,6 +23,7 @@ Each item states the check and its threshold.
 
 - `git fetch`, each branch's recent log, `git status` in each worktree, log mtimes, processes, running jobs. Never read a running agent's transcript.
 - Stop orphaned processes and containers left by finished agents.
+- Check worker liveness: any agent whose run has produced nothing for 30 minutes, or that has unread queued messages, is stuck; restart it from its handoff at once. Automate the check; a wedged agent on the critical path can sit unnoticed for hours.
 - Take every timestamp from the clock (`date` in the user's zone), never from memory.
 - Read generated metrics, never hand counts: closes per hour, open items, waits, attempts per landing, oldest waiting item, loop lateness, your attention share.
 
