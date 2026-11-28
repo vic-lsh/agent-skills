@@ -7,6 +7,14 @@
 - **Split a shared file by responsibility rather than serialize on it.** A short mechanical split item (one concern per file) usually costs less than the wait. Design notes name each new item's file; briefs put new concerns in new files.
 - **Shared registries:** per-item files and derived tables instead of one hand-edited list.
 
+## Post-push safety at scale
+
+- Cheap checks before push, the full suite after; developers start from the last known good commit.
+- Verify the newest main per batch; on red, bisect in parallel and revert the culprit at once (the author re-lands it fixed).
+- Close the tree when main stays red past a set time: only reverts and fixes land until green.
+- Re-run a red check once before bisecting; track and quarantine flaky checks, since one flake misleads every bisect.
+- Publish share of time red, time to culprit, revert rate and flake count.
+
 ## Conflict-resilient code
 
 Aim for the minimum in principle: only two changes to the same logic conflict. Measure conflicts per file over recent commits, and fix the top files, not the merges.
