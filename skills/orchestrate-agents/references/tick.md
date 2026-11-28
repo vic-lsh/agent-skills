@@ -51,7 +51,7 @@ Spawn the reflection subagent in the foreground with: your scope, the goal, the 
 
 ## 5. Report
 
-Top orchestrator, to the user, plain and in real units:
+Top orchestrator, to the user, plain and in real units, with no invented code names (workstream or task IDs, agent names, PR or decision numbers): name each piece of work by what it does for the goal.
 1. Progress in closes of the goal's own unit: overall percent weighted by remaining effort, then one line per workstream (outcome, owner, closes per hour against needed, forecast, top blocker). Lead with time left when items keep uncovering work.
 2. What landed, with numbers.
 3. Efficiency: where wall time went, the biggest waste, the top lever with its gain and cost, what you changed.

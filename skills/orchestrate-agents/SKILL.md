@@ -27,7 +27,7 @@ Each comes from the user, defaults or the profile.
 - **Each tick:** run your tick file: the canonical [tick.md](references/tick.md), then the project layer and your own orchestrator layer. It covers inspect, assess (pace in closes of the goal's own unit), act, reflect and report. Delegate reflection to a subagent that runs its own review and a fresh-context reviewer's in parallel, synthesizes, and acts within the authority you delegate ([hierarchy.md](references/hierarchy.md)). Evolve your layer from reflection's proposals; promote domain-agnostic lessons to the canonical file.
 - **Hierarchy:** in large efforts the top thinks in workstreams only; stream leads own outcomes, work laterally with each other, and escalate to the top only on the listed triggers ([hierarchy.md](references/hierarchy.md)).
 - **Before asking the user,** search settled decisions; batch every premise into one ask.
-- **Talking to the user:** under full autonomy, send only tick reports, answers to the user's questions, and questions only the user can decide. Handle notifications, handoffs and redispatches silently: act, log, report at the next tick.
+- **Talking to the user:** explain progress at a high level in plain technical terms; never use invented code names (workstream or task IDs, agent names, PR or decision numbers). Under full autonomy, never block on a question: decide, act, log, and pass the same autonomy to every sub-orchestrator. Under full autonomy, send only tick reports, answers to the user's questions, and questions only the user can decide. Handle notifications, handoffs and redispatches silently: act, log, report at the next tick.
 
 ## Dispatching
 
