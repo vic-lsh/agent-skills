@@ -9,7 +9,8 @@ A profile answers, briefly. Ask the user for what you cannot derive from the pro
 - **Additional handoff and review checks** specific to the project's kind of work.
 - **Branches:** integration branch, merge style, what needs the user's go.
 - **Gates:** expensive or hardware gates, when they run, how resources are held.
-- **Records:** paths of the decision log, ledger, audits; memory entries to link.
+- **Records:** paths of the settled-decisions file, open-orders file, ledger and reflections; memory entries to link.
 - **Names:** reserved terms and naming rules.
 - **Stop points and constraints** the user has set for this project.
 - **Project-specific failure patterns,** if any.
+- **Tick file:** the project layer at `~/.agent-state/orchestrate-agents/<repo-name>.tick.md` (items specific to this project's work, unit of progress and gates), and where orchestrator layers live in the records.

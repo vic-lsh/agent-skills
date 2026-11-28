@@ -15,47 +15,38 @@ Read `~/.agent-state/orchestrate-agents/<repo-name>.md` (repo name = git top-lev
 
 Each comes from the user, defaults or the profile.
 - **Fanout cap:** maximum concurrent agents. One light read-only audit may run as an extra. Subagents spawn no nested agents unless the brief allows, then at most 2.
-- **Model policy:** strongest model for design, hard implementation and spec or interface changes; a cheaper one for scoped execution. Never exceed the model ceiling the user or defaults set. Try a new model on a contained task with clear pass/fail first. Never swap the model of work in progress.
+- **Model policy:** cheaper model for scoped execution; default model at medium effort for most work; high effort or strongest model only for the hardest design, proofs and interface changes. Respect the model ceiling. Trial new models on contained tasks. Never swap the model of work in progress.
 - **Decision policy:** what to do when a decision comes up: decide and log, ask and wait, split by reversibility, or the user's own rule. Under every policy, keep dispatching work the open decision does not touch, and log each decision you make (alternatives, reasoning, reversal cost) for the next report.
 - **Ask before the first dispatch** for any of fanout cap and decision policy that neither defaults nor the profile set, and save each answer where the user chooses (defaults or the profile).
 - **Stop points:** at any "checkpoint with me when X is done", stop dispatching and report.
 
 ## The loop
 
-- **Start it on invocation** if none runs: a fixed-interval check-in with `CronCreate` (cadence from user or profile, default every 30 minutes, off the :00/:30 marks) whose prompt re-enters this skill (`/orchestrate-agents tick: <goal>. Assess each agent against expected progress, steer, reflect on efficiency, report.`). Reuse a `/loop` the user started.
+- **Start it on invocation** if none runs: a fixed-interval check-in with `CronCreate` (cadence from user or profile, default every 30 minutes, off the :00/:30 marks) whose prompt re-enters this skill (`/orchestrate-agents tick: <goal>. Run the tick file, delegate reflection, act, report.`). Reuse a `/loop` the user started.
 - **Fixed cadence, not self-paced:** a `ScheduleWakeup` re-armed after each notification keeps sliding, so check-ins stop. Handle agent notifications as they arrive; the tick still reports on time. Delete the cron job at a stop point or when done, and say so.
-- **Each tick:**
-  1. Inspect cheaply: `git fetch`, each branch's recent log, `git status` in each worktree, log mtimes and processes. Never read a running agent's transcript. Stop orphaned processes and containers left by finished agents.
-  2. At dispatch, log each agent's estimated first-commit and handoff times. Each tick, diff actual against estimate, track your estimate bias and rescale remaining estimates by it. Behind without activity: one short steering message; still silent ~10 minutes later: restart it on the same model. Behind because scope grew: re-scope or split.
-  3. Handle finished work (below). Check every PR you enqueued; diagnose an ejection and fix or re-enqueue it that tick.
-  4. Simplify: stop or defer gates, items and checks that no longer change the outcome, plans built on a false assumption, and deferrable scope. Log each cut with the wall time it saves.
-  5. Find multipliers: a per-step cost that repeats across remaining items (CI minutes, merge churn, check time, review rounds). Any check over 10 minutes is a defect to fix, not a timeout to raise. Fix it before feature work; codify any manual step or review finding seen twice (skill `codify`).
-  6. Recompute the critical-path table (nodes, edges, measured time, owner); start every ready node, run independent ones in parallel, name the gating node; leave a slot idle rather than dispatch into a conflict. Each idle slot needs a reason (a dependency, waiting on the user, nothing safe in parallel); otherwise dispatch or ask.
-  7. Report.
-- **Report,** plain and in real units:
-  1. Progress toward the end-to-end goal: overall percent weighted by remaining effort, then a table of workstreams with percent (merged and written separately when they differ), what remains and wall time left. Lead with time left when items keep uncovering work.
-  2. What landed since the last report, with numbers.
-  3. Efficiency: where wall time went, the biggest waste, the top lever with its gain and cost, and what you changed because of it.
-  4. Simplification: what was cut and what it saves, or the smallest remaining path.
-  5. Agents last, briefly: each one's job relative to the goal; slot use (busy against available slot-minutes since the last report), whether each slot is on the critical path, which are idle and why, and whether fanout and model choices are right. Change something or say why not.
+- **Each tick:** run your tick file: the canonical [tick.md](references/tick.md), then the project layer and your own orchestrator layer. It covers inspect, assess (pace in closes of the goal's own unit), act, reflect and report. Delegate reflection to a subagent that runs its own review and a fresh-context reviewer's in parallel, synthesizes, and acts within the authority you delegate ([hierarchy.md](references/hierarchy.md)). Evolve your layer from reflection's proposals; promote domain-agnostic lessons to the canonical file.
+- **Hierarchy:** in large efforts the top thinks in workstreams only; stream leads own outcomes, work laterally with each other, and escalate to the top only on the listed triggers ([hierarchy.md](references/hierarchy.md)).
+- **Before asking the user,** search settled decisions; batch every premise into one ask.
 - **Talking to the user:** under full autonomy, send only tick reports, answers to the user's questions, and questions only the user can decide. Handle notifications, handoffs and redispatches silently: act, log, report at the next tick.
 
 ## Dispatching
 
-When planning a phase, read [failure-patterns.md](references/failure-patterns.md). Before dispatching parallel items, read [integration.md](references/integration.md). Before writing a brief, read [briefs.md](references/briefs.md). When the effort designs or migrates software, also follow [design-efforts.md](references/design-efforts.md) at the steps it names. Split work by file ownership, not plan numbering. Start downstream items early when their write sets are disjoint. When parallel items overlap on a module, sequence them on one integration branch, foundation first.
+Before work starts on a set of statements or specs, test all of them against recorded runs in one sweep, fix the false ones together, then freeze them. Staff only items whose inputs are already integrated; one deliverable, one owner. Before dispatching parallel items, read [integration.md](references/integration.md). Before writing a brief, read [briefs.md](references/briefs.md). When the effort designs or migrates software, also follow [design-efforts.md](references/design-efforts.md) at the steps it names. Split work by file ownership, not plan numbering. Start downstream items early when their write sets are disjoint. When parallel items overlap on a module, sequence them on one integration branch, foundation first.
 
 ## Handling a handoff
 
-1. Verify the head on origin; never trust a claimed commit.
-2. Read [failure-patterns.md](references/failure-patterns.md) and check the handoff against it and against the profile's additional checks. Its "Handoff checks" section lists the minimum.
-3. Group findings by shared cause, each new one also against the failure catalog: one cause, one item. Route each remaining obligation to an owning item; message running agents it affects. Never message a finished agent.
-4. Decide the next chunk: continue, split, re-plan or park. Park work that doesn't converge after two chunks and is off the critical path, recording its gains and lessons.
-5. Log a decision entry and a ledger row.
-6. Never relay a denied action to another agent; surface it to the user.
+When an agent hands off, follow [handoffs.md](references/handoffs.md).
 
 ## Records and reviews
 
-Keep a numbered decision log (decision, why, alternatives, follow-ups) and an effort ledger (one row per item: model, estimate, wall clock, check time, tokens, outcome). Run read-only reviews on events (every design note before implementation, each new feature family, a sweep per 3 to 4 merges); read [reviews.md](references/reviews.md) for when, what each checks, and forecasting. Private operational detail stays out of the project repo and out of briefs that commit.
+Keep current state, not logs, in version-controlled files whose history is the log: a settled-decisions file (one line per decision in force, edited in place, superseded lines deleted, the reasoning in the commit message), an open-orders file (each order in force with its predicted number and check time, removed once checked), and an effort ledger (one row per item: model, estimate, wall clock, check time, tokens, outcome) that estimates read. Run read-only reviews on events (every design note before implementation, each new feature family, a sweep per 3 to 4 merges); read [reviews.md](references/reviews.md) for when, what each checks, and forecasting. Private operational detail stays out of the project repo and out of briefs that commit.
+
+## Pausing or stopping
+
+1. Freeze new starts first (cron, queues, dispatch), and list in-flight atomic operations (landings, jobs); let them finish or make them resumable, never kill them.
+2. Ask every thread for a note (done, remaining in order, in flight with branch, head and job id, blockers) by a deadline; write a note for any silent thread from its last turn and mark it derived.
+3. Interrupt, then sweep again for threads re-woken by queued messages.
+4. Disable every recurring task, and record which jobs and leases keep running on purpose.
 
 ## Recovering from a restart
 

@@ -10,6 +10,10 @@
 ## Batches and merges
 
 - Critical-path items base on their input branches directly, not on the integration branch.
+- Fold coupled changes that touch the same hot files (generated code, manifests) into one PR with separate commits; land file moves alone and fast; enqueue the moment checks are green.
+- After any parent of a stack lands, sync the remaining PRs with main before enqueueing them.
+- Each tick, list every open PR into the integration branch and reconcile it with the ledger; a READY marker without a completion notice still counts.
+- Give large changes a deterministic landing path (a reserved window) so they cannot lose every race against smaller ones; track attempts per landing and the oldest waiting change.
 - Batch finished branches. Start a batch merge when a slot is free and the critical path is blocked anyway, not after everything finishes.
 - Pipeline: a merge agent runs host CI on a batch branch; a gate agent runs expensive or hardware gates; you merge into the integration branch from a temporary worktree and never touch another agent's checkout.
 - When the integration head fails a check, fix it once there as one small item and tell running agents to merge that fix, instead of each fixing it on its own base.
@@ -22,3 +26,5 @@
 - When a device or hardware path merges, run a hardware smoke test of it at once. Host tests run every pass the device path runs, or name the ones they skip. Build diagnostics (refusal causes, data dumps, stage-wise comparison with a reference) before the first hardware run.
 - When hardware failures repeat, hold one hardware lease for one interactive debug agent instead of one gate run per fix.
 - Check free disk space before parallel runs, and prune finished items' build state at acceptance.
+- Before a run starts, and before claiming what it tests, check that its commit contains each feature's merge (`git merge-base --is-ancestor`) and that the feature is on in the served configuration; name both in the run's notes. A run not yet in its expensive phase moves to the newest commit when a feature it should test lands.
+- To hit a noisy metric, set a fixed target below the limit and measure the maximum over several seeds; park after two chunks.

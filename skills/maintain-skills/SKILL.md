@@ -44,7 +44,7 @@ Nothing else sits next to `SKILL.md` except a license file. Link every reference
 ## Writing
 
 - **Frontmatter:** `name` equals the folder name and names the task (`maintain-skills`, `open-pr`). `description` says what the skill covers and when to use it; it is the only part always loaded, so it decides when the skill triggers. Keep it general, even in a private skill: no project, paper, host or person names, and no "such as <our project>" examples. Those belong in state.
-- **Rules, not stories.** Write each rule as one line saying what to do. The incident behind it goes in a reference file only if the reasoning is needed to apply the rule well.
+- **Rules, not stories.** Write each rule as one line saying what to do, with at most a clause of why. Keep no incident logs or lesson lists in a skill: the story behind a rule goes in the commit message that adds or changes it. To add a rule, first try to sharpen, merge or delete an existing one.
 - **Procedures as numbered steps.**
 - **Link, don't restate:** project docs, other skills, reference files.
 - **No private details in a general skill:** absolute paths, host or cluster names, project names, people. Read them from the per-project state file instead.
