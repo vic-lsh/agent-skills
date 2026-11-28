@@ -29,6 +29,7 @@ Each item states the check and its threshold.
 ## 2. Assess
 
 - Pace: closes of the goal's own unit per hour (not merges, commits or PRs) against the rate the deadline needs. Forecast more than 25% late: replan this tick.
+- With no external deadline, set an aggressive internal target date so the pace check can fire; the goal metric opens every tick, and two ticks below pace trigger an action on that metric, not on process alone.
 - Dates are aggressive targets that push speed, never a license to cut scope, guarantees or corners. Each reassessment cuts the critical path instead: delete, derive, a checker instead of a proof, split, parallelize, a cheaper route.
 - Estimates: diff each agent's actual against its logged first-commit and handoff estimate; rescale remaining estimates by your measured bias. Every estimate shows its work-hours sum; wall time above 2x is flagged.
 - Agents: behind without activity, one short steering message; still silent about 10 minutes later, restart on the same model. Behind because scope grew, re-scope or split.
