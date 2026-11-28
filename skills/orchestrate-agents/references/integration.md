@@ -7,6 +7,17 @@
 - **Split a shared file by responsibility rather than serialize on it.** A short mechanical split item (one concern per file) usually costs less than the wait. Design notes name each new item's file; briefs put new concerns in new files.
 - **Shared registries:** per-item files and derived tables instead of one hand-edited list.
 
+## Conflict-resilient code
+
+Aim for the minimum in principle: only two changes to the same logic conflict. Measure conflicts per file over recent commits, and fix the top files, not the merges.
+- Do not commit generated files (tables, pins, baselines, counts); generate them at build or check time, or commit only their inputs.
+- No hand-kept counters or totals; derive them.
+- Registries of independent items become one file per item (or a directory scan, or a registration macro), not one shared list or a central enum and match.
+- Lists that must stay shared: one item per line, sorted by a stable key, trailing separators, so independent additions touch different lines.
+- Key derived records by the item itself (its span or name), not by a whole file or line numbers.
+- Pin formatter and tool versions so no change reformats unrelated code.
+- Split files by responsibility so independent work lands in different files.
+
 ## Batches and merges
 
 - Critical-path items base on their input branches directly, not on the integration branch.
