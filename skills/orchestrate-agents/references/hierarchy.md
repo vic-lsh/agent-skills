@@ -34,6 +34,8 @@ Form: the question, the options, the lead's recommendation, a deadline. The top 
 
 ## Delivery
 
+- A global mechanical change every agent must adopt the same way (tooling, a base branch, a conflict rule) goes straight to every live agent as an interruption, from one script, with leads copied. Everything else goes through leads.
+
 - Confirm every message by reading the receiving thread.
 - Each lead keeps an inbox section in its stream file. An ask unanswered for 30 minutes is re-sent once; a second miss is escalation 1.
 - No hidden timers inside agent sessions: every recurring check is in the one loop registry.
