@@ -38,6 +38,8 @@ Form: the question, the options, the lead's recommendation, a deadline. The top 
 
 ## Delivery
 
+- Deliver orders to a running agent as a mid-turn update, not a queued message; keep agent turns short (one deliverable, then report), or orders wait for hours behind a long turn.
+
 - Announce a rule or tool as live only after a control has exercised it on the real system; until then say "coming, ETA". Track ordered and live as separate states.
 
 - A user order that changes how everyone works reaches every lead (every agent, if mechanical) as an interruption in the same turn, with no gates added on the way. The top names its observable effect, checks it within 10 minutes, and re-acts at once if it is absent.
