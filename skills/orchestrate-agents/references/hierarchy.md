@@ -20,6 +20,8 @@ For efforts large enough to need stream leads (sub-orchestrators) under the top 
 
 An agent that owns a work item understands best how to split it: it starts its own sub-agents without asking, within a sub-budget from its orchestrator, integrates their results and answers for the item. Every descendant counts against the stream's budget. Orchestrators allocate budgets and outcomes, not the internal split.
 
+- Watch each lead's inbox: when unread messages pile up faster than the lead reads them, split the stream under sub-leads that own their workers' inboxes, and have workers report status to a file, messaging only for blockers or finished deliverables.
+
 ## Lateral by default
 
 - Leads message each other directly for dependencies, interface questions, reviews and handoffs, and record the outcome in the settled-decisions file. The top never relays a message between leads.
