@@ -16,6 +16,10 @@ For efforts large enough to need stream leads (sub-orchestrators) under the top 
 - Flat inside the stream: workers pull startable items from the shared board; the lead reviews and unblocks. Workers report facts (done, head, blocker), not reflections.
 - Runs its own loop and its own reflection, the same protocol as the top, scoped to its stream.
 
+## Owners organize their own items
+
+An agent that owns a work item understands best how to split it: it starts its own sub-agents without asking, within a sub-budget from its orchestrator, integrates their results and answers for the item. Every descendant counts against the stream's budget. Orchestrators allocate budgets and outcomes, not the internal split.
+
 ## Lateral by default
 
 - Leads message each other directly for dependencies, interface questions, reviews and handoffs, and record the outcome in the settled-decisions file. The top never relays a message between leads.
