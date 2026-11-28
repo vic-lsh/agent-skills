@@ -29,6 +29,7 @@ Each item states the check and its threshold.
 ## 2. Assess
 
 - Pace: closes of the goal's own unit per hour (not merges, commits or PRs) against the rate the deadline needs. Forecast more than 25% late: replan this tick.
+- Dates are aggressive targets that push speed, never a license to cut scope, guarantees or corners. Each reassessment cuts the critical path instead: delete, derive, a checker instead of a proof, split, parallelize, a cheaper route.
 - Estimates: diff each agent's actual against its logged first-commit and handoff estimate; rescale remaining estimates by your measured bias. Every estimate shows its work-hours sum; wall time above 2x is flagged.
 - Agents: behind without activity, one short steering message; still silent about 10 minutes later, restart on the same model. Behind because scope grew, re-scope or split.
 - Plan size: open items must not grow faster than closes; a split lands only with a child closed.
