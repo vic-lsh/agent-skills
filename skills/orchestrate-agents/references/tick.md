@@ -34,6 +34,7 @@ Each item states the check and its threshold.
 - Estimates: diff each agent's actual against its logged first-commit and handoff estimate; rescale remaining estimates by your measured bias. Every estimate shows its work-hours sum; wall time above 2x is flagged.
 - Agents: behind without activity, one short steering message; still silent about 10 minutes later, restart on the same model. Behind because scope grew, re-scope or split.
 - Plan size: open items must not grow faster than closes; a split lands only with a child closed.
+- First-principles cost, unprompted: each tick take the largest remaining estimates on the critical path and derive the smallest argument or implementation that achieves each from what is already trusted, built or checkable; act on any estimate above 2x that minimum the same tick. Do not wait for the user to ask why something is expensive.
 - Design simplicity: periodically (and before approving any large design or estimate), ask whether the property can be made true by construction instead of established by effort (single owner, fixed at setup, generated from one source, enforced by types, checked once on the actual artifact), at no runtime cost; flag designs that are complicated to verify.
 - Integration speed: track edit-to-main time and commits written versus reaching main; when integration is slow, apply the project's integration practice (skill `trunk-based-dev` for trunk-based work).
 - Last tick's change: did its predicted number move? If worse, withdraw it now.
