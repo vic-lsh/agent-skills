@@ -39,7 +39,7 @@ When an agent hands off, follow [handoffs.md](references/handoffs.md).
 
 ## Records and reviews
 
-Keep current state, not logs, in version-controlled files whose history is the log: a settled-decisions file (one line per decision in force, edited in place, superseded lines deleted, the reasoning in the commit message), an open-orders file (each order in force with its predicted number and check time, removed once checked), and an effort ledger (one row per item: model, estimate, wall clock, check time, tokens, outcome) that estimates read. Run read-only reviews on events (every design note before implementation, each new feature family, a sweep per 3 to 4 merges); read [reviews.md](references/reviews.md) for when, what each checks, and forecasting. Private operational detail stays out of the project repo and out of briefs that commit.
+Keep current state, not logs, in version-controlled files whose history is the log: a settled-decisions file (one line per decision in force, edited in place, superseded lines deleted, the reasoning in the commit message), an open-orders file (each order in force with its predicted number and check time, removed once checked), and an effort ledger (one row per item: model, estimate, wall clock, check time, tokens, outcome) that estimates read. Schedule an hourly self-reflection for yourself and require it in every lead's brief: read [self-reflection.md](references/self-reflection.md). Run read-only reviews on events (every design note before implementation, each new feature family, a sweep per 3 to 4 merges); read [reviews.md](references/reviews.md) for when, what each checks, and forecasting. Private operational detail stays out of the project repo and out of briefs that commit.
 
 ## Pausing or stopping
 
